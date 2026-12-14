@@ -1,5 +1,5 @@
-{% set version = "0.15.0" %}
-{% set cxx_version = "0.15.0" %}
+{% set version = "0.16.0" %}
+{% set cxx_version = "0.16.1" %}
 
 package:
   name: symengine-wheels
@@ -7,13 +7,11 @@ package:
 
 source:
   - url: https://github.com/symengine/symengine.py/releases/download/v{{ version }}/symengine.py-{{ version }}.tar.gz
-    sha256: 5fac75a1b347308ba8b6e33b0bf74c5235446e268b3d023f80c02e1a873a7c18
+    sha256: 4790f5a690bf0d19931cd067931ca2cd42a1d76c9ed87223d8d7ffe0a99d0f14
     folder: python
-    patches:
-      - 6344a52.patch
 
   - url: https://github.com/symengine/symengine/releases/download/v{{ cxx_version }}/symengine-{{ cxx_version }}.tar.gz
-    sha256: 9f75f0367221abd88b9b60ef7b104b4aa1e34e99d3152c3df2bb2467bad2f04f
+    sha256: 3e7e04c0f919cb25562409618d6f8da1c7e3e5f0758e4c84a29ff0551b0da893
     folder: cxx
 
 build:
@@ -58,7 +56,7 @@ requirements:
     - mpc
     - libflint
     - winpthreads-devel  # [win]
-    - llvmdev <17
+    - llvmdev 22.*
     # for llvm
     - zlib
     # for llvm
