@@ -1,6 +1,6 @@
 {% set version = "0.16.0.dev0" %}
-{% set py_commit = "3011665d2d55bb32af4339a250469f8a949ed06d" %}
-{% set cxx_commit = "9afb1ec01997b77cbf971d8d3a252a73992b9db9" %}
+{% set py_commit = "8451eea6575e7bba1eb2a85ab05a7f850bd3a317" %}
+{% set cxx_version = "0.16.1" %}
 
 package:
   name: symengine-wheels
@@ -8,11 +8,11 @@ package:
 
 source:
   - url: https://github.com/symengine/symengine.py/archive/{{ py_commit }}.tar.gz
-    sha256: cd20167de7598ff8e7f095e9f76516de0839408c3e74367a270ea398c0a176db
+    sha256: 356b7d2f30660675c143ac36b62c420f8a691880ffea1161af72727b3d62b378
     folder: python
 
-  - url: https://github.com/symengine/symengine/archive/{{ cxx_commit }}.tar.gz
-    sha256: c12131fd7e168b99c02af9f407080a9e6df93764f74f714501cb36556aaf6d7c
+  - url: https://github.com/symengine/symengine/releases/download/v{{ cxx_version }}/symengine-{{ cxx_version }}.tar.gz
+    sha256: 3e7e04c0f919cb25562409618d6f8da1c7e3e5f0758e4c84a29ff0551b0da893
     folder: cxx
 
 build:
