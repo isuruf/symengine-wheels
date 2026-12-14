@@ -14,7 +14,6 @@ fi
 # The wheels built by CI: one per config in .ci_support/.
 declare -a wheel_abis=(
 	"cp311-abi3"
-	"cp313-cp313t"
 	"cp314-cp314t")
 
 declare -a wheel_platforms=(
