@@ -1,5 +1,4 @@
-{% set version = "0.16.0.dev0" %}
-{% set py_commit = "8451eea6575e7bba1eb2a85ab05a7f850bd3a317" %}
+{% set version = "0.16.0" %}
 {% set cxx_version = "0.16.1" %}
 
 package:
@@ -7,8 +6,8 @@ package:
   version: {{ version }}
 
 source:
-  - url: https://github.com/symengine/symengine.py/archive/{{ py_commit }}.tar.gz
-    sha256: 356b7d2f30660675c143ac36b62c420f8a691880ffea1161af72727b3d62b378
+  - url: https://github.com/symengine/symengine.py/releases/download/v{{ version }}/symengine.py-{{ version }}.tar.gz
+    sha256: 4790f5a690bf0d19931cd067931ca2cd42a1d76c9ed87223d8d7ffe0a99d0f14
     folder: python
 
   - url: https://github.com/symengine/symengine/releases/download/v{{ cxx_version }}/symengine-{{ cxx_version }}.tar.gz
@@ -20,7 +19,6 @@ build:
   skip: true    # [py<311 or (is_abi3 and py>311)]
   python_version_independent: true  # [is_abi3 and py>=311]
   script_env:
-    - SETUPTOOLS_SCM_PRETEND_VERSION={{ version }}
     - SKBUILD_WHEEL_PY_API=cp311   # [is_abi3 and py>=311]
   ignore_run_exports_from:
     - gmp
